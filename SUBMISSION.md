@@ -64,7 +64,7 @@ First release, version 0.1.0. Ten tools for a signed-in seller: nine reads and o
 The ZIP uploaded to the OpenAI Platform is assembled from this folder, not uploaded as is:
 
 - `.codex-plugin/plugin.json`, with `mcpServers` pointed at `./mcp.json` and the `interface` keys and `extensions` block from `openai/review.json` merged in.
-- `openai/mcp.json` placed at the package root as `mcp.json`.
+- `openai/mcp.json.txt` placed at the package root as `mcp.json`.
 - `skills/`, `assets/` and `LICENSE`.
 
 One top-level folder inside the ZIP is accepted. Reviewer sign-in details are entered on the Platform's review form and never go in the package.

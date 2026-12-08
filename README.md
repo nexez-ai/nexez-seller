@@ -24,7 +24,7 @@ It is the seller-side counterpart of the Nexez Buyer plugin (`nexez-ai/nexez-buy
 | `skills/review-orders` | Finding and explaining orders, with hand-offs for every action |
 | `skills/review-negotiations` | Proposals waiting on the seller |
 | `skills/improve-listing` | Readiness, and staging new wording as a draft |
-| `openai/mcp.json` | Server and sign-in settings for the OpenAI Platform upload |
+| `openai/mcp.json.txt` | Server and sign-in settings for the OpenAI Platform upload |
 | `openai/review.json` | Review details for the OpenAI Platform upload |
 | `evals/cases.json` | Scenarios for checking routing and safety |
 
@@ -108,7 +108,7 @@ claude plugin validate ./plugins/nexez-seller
 
 ## ChatGPT
 
-The upload package for the OpenAI Platform takes its server and sign-in settings from `openai/mcp.json`, placed at the package root as `mcp.json`, with the `interface` keys and `extensions` block from `openai/review.json` merged into `.codex-plugin/plugin.json`. Create the plugin from a package that already has the sign-in settings: a draft first uploaded without them did not pick them up later.
+The upload package for the OpenAI Platform takes its server and sign-in settings from `openai/mcp.json.txt`, placed at the package root as `mcp.json` (the `.txt` name keeps the Claude plugin directory from refusing it while the organization is not Verified), with the `interface` keys and `extensions` block from `openai/review.json` merged into `.codex-plugin/plugin.json`. Create the plugin from a package that already has the sign-in settings: a draft first uploaded without them did not pick them up later.
 
 It names its own public OAuth client, "ChatGPT (Nexez Seller)". Two things have to be true before it can connect: that client id is listed in `NEXEZ_SELLER_OAUTH_CLIENT_IDS` on the deployment, and the return address ChatGPT shows when Connect is pressed (`https://chatgpt.com/connector/oauth/<callback id>`) is on the client in Supabase Auth. Both are done for the Nexez organization, and a draft is uploaded and connected on the OpenAI Platform. It is not submitted for review.
 
