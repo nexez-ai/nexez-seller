@@ -1,6 +1,6 @@
-# Nexez Seller publication draft
+# Nexez Seller publication notes
 
-Draft copy and reviewer notes for a future release. Nothing here has been submitted for review or approved for Claude. For ChatGPT, version 0.1.0 is in review on the OpenAI Platform and is not approved or published. The server is live for the registered Claude and ChatGPT clients.
+Listing copy and reviewer notes. For Claude, version 0.1.1 is submitted to the plugin directory and waits for Anthropic's review. For ChatGPT, version 0.1.0 is published. The server is live for the registered Claude and ChatGPT clients.
 
 ## Public listing
 
@@ -115,10 +115,10 @@ Test case 5 stages a draft on the demo listing, and it stays staged until someon
 
 ## Versions
 
-- 0.1.0: the package uploaded to the OpenAI Platform and in review.
-- 0.1.1: skills wording only. The skills now say a staged draft can be discarded in the Nexez editor as well as published. No tool, server or manifest behaviour changed. Not uploaded anywhere.
+- 0.1.0: the package uploaded to the OpenAI Platform, approved and published in ChatGPT.
+- 0.1.1: skills wording only. The skills now say a staged draft can be discarded in the Nexez editor as well as published. No tool, server or manifest behaviour changed. This is the version submitted to the Claude plugin directory.
 
 ## Publication state
 
-- Claude: not submitted. Server live, sign-in and tools tested on production in Claude Code on 2026-11-19 (see `docs/seller-plugin.md`). The public repository the directory needs exists.
-- ChatGPT and Codex: version 0.1.0 was submitted for review on the OpenAI Platform on 2026-11-20 by the owner. It is not published. Before submission the Platform's scan listed all ten tools and, after the draft tool's `destructiveHint` was changed to true, reported no findings.
+- Claude: submitted to the plugin directory on 2026-11-20 from `nexez-ai/nexez-seller`. Version 0.1.1 passed the security scan. The directory's policy check asks for a person's approval because the plugin signs in to a remote server, so it goes to Anthropic's review by appeal. Sign-in and tools were tested on production in Claude Code on 2026-11-19.
+- ChatGPT and Codex: version 0.1.0 was submitted for review on the OpenAI Platform on 2026-11-20 by the owner and is now published. Before submission the Platform's scan listed all ten tools and, after the draft tool's `destructiveHint` was changed to true, reported no findings.

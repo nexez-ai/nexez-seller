@@ -2,7 +2,7 @@
 
 Nexez Seller lets a merchant work with their own Nexez account from an AI assistant: see listings, orders, negotiations and appointments, find what needs attention, and stage new listing wording as a draft.
 
-This is version `0.1.1`. Version 0.1.0 is the one in review at OpenAI; 0.1.1 only updates the skills' wording and is not uploaded anywhere. Its server is live and sign-in has been tested for Claude, but the plugin has not been submitted to any directory. It reads, and it stages drafts. It never refunds, fulfils, ships, replies to a customer, decides a negotiation, cancels or moves an appointment, publishes, or changes a price. For each of those it returns the Nexez page where the seller confirms the action themself.
+This is version `0.1.1`. Version 0.1.0 is published in ChatGPT; 0.1.1 only updates the skills' wording. Version 0.1.1 is submitted to the Claude plugin directory and waits for Anthropic's review. The server is live and sign-in is tested in Claude Code. It reads, and it stages drafts. It never refunds, fulfils, ships, replies to a customer, decides a negotiation, cancels or moves an appointment, publishes, or changes a price. For each of those it returns the Nexez page where the seller confirms the action themself.
 
 ## How it fits together
 
@@ -24,7 +24,7 @@ It is the seller-side counterpart of the Nexez Buyer plugin (`nexez-ai/nexez-buy
 | `skills/review-orders` | Finding and explaining orders, with hand-offs for every action |
 | `skills/review-negotiations` | Proposals waiting on the seller |
 | `skills/improve-listing` | Readiness, and staging new wording as a draft |
-| `openai/mcp.json.txt` | Server and sign-in settings for the OpenAI Platform upload |
+| `openai/mcp.json.txt` | Server and sign-in settings for the OpenAI Platform upload (kept in the Nexez monorepo only, not in the public `nexez-ai/nexez-seller` repository) |
 | `openai/review.json` | Review details for the OpenAI Platform upload |
 | `evals/cases.json` | Scenarios for checking routing and safety |
 
@@ -68,7 +68,7 @@ After staging, the assistant must say: `Staged as a draft. Nothing on your publi
 
 ## How it is switched on
 
-The server answers 404 unless `NEXEZ_SELLER_OAUTH_CLIENT_IDS` names at least one OAuth client registered in Supabase Auth. It is on in production for one client, "Claude (Nexez Seller)". Adding another assistant means registering a client for it and adding its id to that list. See `docs/seller-plugin.md` in the main Nexez repository, which is private.
+The server answers 404 unless `NEXEZ_SELLER_OAUTH_CLIENT_IDS` names at least one OAuth client registered in Supabase Auth. It is on in production for two clients, "Claude (Nexez Seller)" and "ChatGPT (Nexez Seller)". Adding another assistant means registering a client for it and adding its id to that list. See `docs/seller-plugin.md` in the main Nexez repository, which is private.
 
 ## Install in Claude Code
 
@@ -108,9 +108,9 @@ claude plugin validate ./plugins/nexez-seller
 
 ## ChatGPT
 
-The upload package for the OpenAI Platform takes its server and sign-in settings from `openai/mcp.json.txt`, placed at the package root as `mcp.json` (the `.txt` name keeps the Claude plugin directory from refusing it while the organization is not Verified), with the `interface` keys and `extensions` block from `openai/review.json` merged into `.codex-plugin/plugin.json`. Create the plugin from a package that already has the sign-in settings: a draft first uploaded without them did not pick them up later.
+This section is about the OpenAI Platform upload and does not apply to Claude. Its sign-in settings file lives in the Nexez monorepo only, because the public repository carries just what Claude Code and Codex load. The upload package takes its server and sign-in settings from `openai/mcp.json.txt`, placed at the package root as `mcp.json`, with the `interface` keys and `extensions` block from `openai/review.json` merged into `.codex-plugin/plugin.json`. Create the plugin from a package that already has the sign-in settings: a draft first uploaded without them did not pick them up later.
 
-It names its own public OAuth client, "ChatGPT (Nexez Seller)". Two things have to be true before it can connect: that client id is listed in `NEXEZ_SELLER_OAUTH_CLIENT_IDS` on the deployment, and the return address ChatGPT shows when Connect is pressed (`https://chatgpt.com/connector/oauth/<callback id>`) is on the client in Supabase Auth. Both are done for the Nexez organization, and a draft is uploaded and connected on the OpenAI Platform. It is not submitted for review.
+It names its own public OAuth client, "ChatGPT (Nexez Seller)". Two things have to be true before it can connect: that client id is listed in `NEXEZ_SELLER_OAUTH_CLIENT_IDS` on the deployment, and the return address ChatGPT shows when Connect is pressed (`https://chatgpt.com/connector/oauth/<callback id>`) is on the client in Supabase Auth. Both are done for the Nexez organization. Version 0.1.0 is published in ChatGPT.
 
 ## Data and privacy
 
